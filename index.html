@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nammude Workers - Find local service professionals and daily wage workers.">
+<title>NAMMUDE WORKERS | നമ്മുടെ വർക്കേഴ്സ്</title>
+<style>
+:root{--green:#123f32;--green2:#176b55;--pale:#eaf4ef;--bg:#f5f8f6;--ink:#172521;--muted:#65736d;--line:#dfe8e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Malayalam",sans-serif}
+header{background:linear-gradient(130deg,#0c3027,#1c7058);color:#fff;padding:25px 5%;text-align:center}
+.brand{font-size:clamp(27px,6vw,42px);font-weight:800;letter-spacing:1px}.brand span{color:#bce7d0}
+.malayalam{margin-top:5px;font-size:17px}.tagline{margin:9px 0 0;color:#e0eee7;font-size:14px}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 40px}
+.intro{text-align:center;margin:8px 0 22px}.intro h1{font-size:25px;margin:0 0 8px}.intro p{margin:0;color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{flex:1;min-width:210px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd8d1;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #a6d6bc;border-color:var(--green2)}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:700}
+.primary{background:var(--green2);color:#fff}.secondary{background:#e7f0eb;color:var(--green)}.danger{background:#fff0ed;color:#a33b2d}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-title h2{font-size:19px;margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.category{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:left;box-shadow:0 3px 12px #123b3208;min-height:105px;color:var(--ink)}
+.category:hover,.category.active{border-color:var(--green2);background:var(--pale)}
+.category .emoji{font-size:26px;display:block;margin-bottom:9px}.category strong{display:block;font-size:14px}.category small{display:block;color:var(--muted);margin-top:4px;font-weight:400}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:22px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.filters>*{flex:1;min-width:180px}
+.worker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-top:14px}
+.worker{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}
+.worker h3{margin:0 0 7px;font-size:18px}.worker .job{display:inline-block;background:var(--pale);color:var(--green2);border-radius:20px;padding:5px 9px;font-size:12px;margin-bottom:9px}
+.worker p{font-size:14px;color:#52615b;margin:6px 0}.worker-actions{display:flex;gap:8px;margin-top:13px}
+.worker-actions a,.worker-actions button{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:8px;color:white;font-size:13px;font-weight:700}
+.call{background:var(--green2)}.wa{background:#16865b}
+.empty{background:#fff;border:1px dashed #cbd8d1;border-radius:12px;padding:28px;text-align:center;color:var(--muted);margin-top:14px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-content{display:none;margin-top:16px}.admin-content.show{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.admin-note{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0}
+.manage-list{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.manage-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1ee;font-size:14px}.manage-row button{padding:7px 10px;font-size:12px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NAMMUDE <span>WORKERS</span></div>
+  <div class="malayalam">നമ്മുടെ വർക്കേഴ്സ്</div>
+  <p class="tagline">നമ്മുടെ നാട്ടിലെ തൊഴിലാളികൾ, ഇനി ഒരു ക്ലിക്കിൽ!</p>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Find Workers & Local Services</h1>
+    <p>തൊഴിൽ വിഭാഗം തിരഞ്ഞെടുക്കുക. തുടർന്ന് പേര്, സ്ഥലം, ഫോൺ നമ്പർ എന്നിവ കാണാം.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="mainSearch" type="search" placeholder="Search by worker name, job or place...">
+  </div>
+
+  <div class="section-title"><h2>Choose a service / തൊഴിൽ തിരഞ്ഞെടുക്കുക</h2></div>
+  <section class="category-grid" id="categoryGrid"></section>
+
+  <section class="panel" id="resultsPanel">
+    <div class="section-title">
+      <h2 id="resultsTitle">Workers / തൊഴിലാളികൾ</h2>
+      <button class="secondary" id="clearCategory">Show all</button>
+    </div>
+    <div class="filters">
+      <input id="placeFilter" type="search" placeholder="Filter by place: Wayanad, Tirur, Puthanathani...">
+    </div>
+    <div id="workerResults" class="worker-grid"></div>
+  </section>
+
+  <section class="panel">
+    <div class="admin-head">
+      <div>
+        <h2 style="font-size:19px;margin:0">Admin – Manage details</h2>
+        <p style="font-size:13px;color:#65736d;margin:5px 0 0">Add categories and worker details</p>
+      </div>
+      <button class="primary" id="adminToggle">Open Admin</button>
+    </div>
+    <div class="admin-content" id="adminContent">
+      <p class="admin-note"><strong>Prototype note:</strong> Entries are saved only in this browser on this device using local storage. They will not automatically appear for other visitors. For shared public updates with admin-only access, connect this website to a secure database and admin login (such as Firebase or Supabase). Do not treat this demo panel as secure access control.</p>
+      <form id="workerForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="field">
+            <label for="workerCategory">Job / തൊഴിൽ</label>
+            <select id="workerCategory" required></select>
+          </div>
+          <div class="field">
+            <label for="workerName">Worker name / പേര്</label>
+            <input id="workerName" required placeholder="Enter full name">
+          </div>
+          <div class="field">
+            <label for="workerPhone">Mobile number / ഫോൺ നമ്പർ</label>
+            <input id="workerPhone" type="tel" required placeholder="Enter mobile number">
+          </div>
+          <div class="field">
+            <label for="workerPlace">Place / സ്ഥലം</label>
+            <input id="workerPlace" required placeholder="e.g. Wayanad, Tirur, Puthanathani">
+          </div>
+          <div class="field full">
+            <label for="workerInfo">Additional details (optional)</label>
+            <textarea id="workerInfo" rows="2" placeholder="Work details, experience, available area..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveWorker">Save worker</button>
+          <button class="secondary" type="button" id="cancelEdit">Clear form</button>
+        </div>
+      </form>
+
+      <div class="manage-list">
+        <div class="section-title"><h2 style="font-size:16px">Add a new job category</h2></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <input id="newCategory" placeholder="Example: AC Technician" style="flex:1;min-width:180px">
+          <button class="secondary" id="addCategory" type="button">Add category</button>
+        </div>
+        <p class="admin-note">You can edit or delete worker entries below. Deleting a category is not included in this starter version.</p>
+        <div id="manageWorkers"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© NAMMUDE WORKERS · Connecting our community with local workers</footer>
+
+<script>
+const defaultCategories = [
+  {name:"Plumber",icon:"🔧"},{name:"Electrician",icon:"⚡"},
+  {name:"Painter",icon:"🎨"},{name:"Carpenter",icon:"🪚"},
+  {name:"Mason",icon:"🧱"},{name:"General Labourer",icon:"👷"},
+  {name:"Daily Wage Worker",icon:"🧑‍🔧"},{name:"Coconut Climber",icon:"🌴"},
+  {name:"Farm Worker",icon:"🌱"},{name:"Gardener",icon:"🪴"},
+  {name:"AC Technician",icon:"❄️"},{name:"Welder",icon:"🛠️"},
+  {name:"Mechanic",icon:"🔩"},{name:"House Cleaning",icon:"🧹"},
+  {name:"Tile Worker",icon:"🏠"},{name:"Other Services",icon:"➕"}
+];
+// No sample workers are preloaded. Add real entries through Admin.
+let categories = load("nw_categories", defaultCategories);
+let workers = load("nw_workers", []);
+let selectedCategory = "All";
+const $ = id => document.getElementById(id);
+function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function save(){localStorage.setItem("nw_categories",JSON.stringify(categories));localStorage.setItem("nw_workers",JSON.stringify(workers))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function iconFor(name){const found=categories.find(c=>c.name===name);return found?found.icon:"🧰"}
+function renderCategories(){
+  const all=[{name:"All",icon:"📋"},...categories];
+  $("categoryGrid").innerHTML=all.map(c=>`
+    <button class="category ${selectedCategory===c.name?"active":""}" data-category="${esc(c.name)}">
+      <span class="emoji">${c.icon}</span><strong>${esc(c.name)}</strong>
+      <small>${c.name==="All"?"View every worker":`${workers.filter(w=>w.category===c.name).length} listed`}</small>
+    </button>`).join("");
+  $("categoryGrid").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    selectedCategory=b.dataset.category;$("resultsTitle").textContent=selectedCategory==="All"?"Workers / തൊഴിലാളികൾ":selectedCategory+" – Workers";
+    renderCategories();renderWorkers();$("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  $("workerCategory").innerHTML=categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+}
+function renderWorkers(){
+  const q=$("mainSearch").value.toLowerCase().trim(),place=$("placeFilter").value.toLowerCase().trim();
+  const filtered=workers.filter(w=>{
+    const text=[w.name,w.category,w.place,w.info].join(" ").toLowerCase();
+    return (selectedCategory==="All"||w.category===selectedCategory)&&text.includes(q)&&w.place.toLowerCase().includes(place);
+  });
+  if(!filtered.length){
+    $("workerResults").innerHTML=`<div class="empty">No workers added in this category yet.<br>Admin can add worker details using the form below.</div>`;
+    return;
+  }
+  $("workerResults").innerHTML=filtered.map(w=>{
+    const digits=w.phone.replace(/\D/g,"");
+    const wa=digits.length===10?"91"+digits:digits;
+    return `<article class="worker">
+      <h3>${esc(w.name)}</h3><span class="job">${iconFor(w.category)} ${esc(w.category)}</span>
+      <p>📍 ${esc(w.place)}</p>
+      <p>📞 ${esc(w.phone)}</p>
+      ${w.info?`<p>${esc(w.info)}</p>`:""}
+      <div class="worker-actions">
+        <a class="call" href="tel:${esc(w.phone)}">Call</a>
+        <a class="wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+function renderManage(){
+  $("manageWorkers").innerHTML=workers.length?workers.map(w=>`
+    <div class="manage-row"><span><strong>${esc(w.name)}</strong> · ${esc(w.category)} · ${esc(w.place)}</span>
+    <span style="display:flex;gap:6px"><button class="secondary" data-edit="${w.id}">Edit</button><button class="danger" data-delete="${w.id}">Delete</button></span></div>`).join(""):"<p class='admin-note'>No worker entries yet.</p>";
+  $("manageWorkers").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editWorker(b.dataset.edit));
+  $("manageWorkers").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteWorker(b.dataset.delete));
+}
+function clearForm(){$("workerForm").reset();$("editId").value="";$("saveWorker").textContent="Save worker"}
+function editWorker(id){
+  const w=workers.find(x=>x.id===id);if(!w)return;
+  $("workerCategory").value=w.category;$("workerName").value=w.name;$("workerPhone").value=w.phone;
+  $("workerPlace").value=w.place;$("workerInfo").value=w.info||"";$("editId").value=id;
+  $("saveWorker").textContent="Update worker";$("workerForm").scrollIntoView({behavior:"smooth"});
+}
+function deleteWorker(id){
+  if(!confirm("Delete this worker entry?"))return;
+  workers=workers.filter(w=>w.id!==id);save();renderAll();
+}
+function renderAll(){renderCategories();renderWorkers();renderManage()}
+$("workerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const record={id:$("editId").value||String(Date.now()),category:$("workerCategory").value,
+    name:$("workerName").value.trim(),phone:$("workerPhone").value.trim(),
+    place:$("workerPlace").value.trim(),info:$("workerInfo").value.trim()};
+  if(!record.category||!record.name||!record.phone||!record.place)return;
+  const index=workers.findIndex(w=>w.id===record.id);
+  if(index>=0)workers[index]=record;else workers.push(record);
+  save();clearForm();renderAll();
+});
+$("adminToggle").onclick=()=>{
+  $("adminContent").classList.toggle("show");
+  $("adminToggle").textContent=$("adminContent").classList.contains("show")?"Close Admin":"Open Admin";
+};
+$("cancelEdit").onclick=clearForm;
+$("addCategory").onclick=()=>{
+  const name=$("newCategory").value.trim();if(!name)return;
+  if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("This category already exists.");return}
+  categories.push({name,icon:"🧰"});$("newCategory").value="";save();renderAll();
+};
+$("mainSearch").addEventListener("input",renderWorkers);
+$("placeFilter").addEventListener("input",renderWorkers);
+$("clearCategory").onclick=()=>{selectedCategory="All";$("resultsTitle").textContent="Workers / തൊഴിലാളികൾ";renderAll()};
+renderAll();
+</script>
+</body>
+</html>
